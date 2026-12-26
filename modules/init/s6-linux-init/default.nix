@@ -10,6 +10,7 @@
   ...
 }:
 let
+  s6Pkgs = pkgs.callPackage ../../../pkgs/s6 { };
   rc = import ../../providers/init/hosted.nix { inherit config pkgs lib; };
   initLib = import ./tree.nix { inherit pkgs lib; };
 
@@ -30,7 +31,7 @@ let
     cat > $out/rc.shutdown <<'EOF'
     #!${pkgs.runtimeShell}
     exec >/dev/console 2>&1
-    ${lib.getExe' pkgs.s6 "s6-svc"} -O /run/service/${service}
+    ${lib.getExe' s6Pkgs.s6 "s6-svc"} -O /run/service/${service}
     ${rc.hosted.stop}
     EOF
 
@@ -43,13 +44,13 @@ let
     inherit skeleton;
     path = [
       pkgs.coreutils
-      pkgs.s6
+      s6Pkgs.s6
     ];
     # Run once, as other inits do: a restarted service manager would start every unit again
     # beside the old ones.
     services.${service} = pkgs.writeShellScript "${service}-run" ''
       exec 2>&1
-      ${lib.getExe' pkgs.s6 "s6-svc"} -O .
+      ${lib.getExe' s6Pkgs.s6 "s6-svc"} -O .
       exec ${rc.hosted.child}
     '';
   };

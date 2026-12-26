@@ -6,6 +6,7 @@
   ...
 }:
 let
+  s6Pkgs = pkgs.callPackage ../../../pkgs/s6 { };
   cfg = config.services.s6-socklog;
 in
 {
@@ -23,8 +24,8 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.s6;
-      defaultText = lib.literalExpression "pkgs.s6";
+      default = s6Pkgs.s6;
+      defaultText = lib.literalExpression "(pkgs.callPackage ../../../pkgs/s6 { }).s6";
       description = ''
         The package to use for `s6-socklog`.
       '';

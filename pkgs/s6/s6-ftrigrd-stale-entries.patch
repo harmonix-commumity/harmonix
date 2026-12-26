@@ -1,0 +1,39 @@
+s6-ftrigrd: drop fired one-shot entries; link new entries both ways
+
+When a subscription without SASS_FLAG_KEEP fires, sassserver frees its
+query but does not call the cancel callback, so the entry stayed in
+s6-ftrigrd's list. The next subscription can reuse that slot and its data,
+and ftrigio_add pushes the still-linked entry onto the list again; when it
+was first, it now points to itself. main() then walks the list without end,
+writing past its iopause_fd array until it faults on the end of the stack.
+
+ftrigio_add also left the old first entry's prev pointing at the head, so
+removing that entry later could drop the new one from the list.
+
+--- a/src/libs6/s6-ftrigrd.c
++++ b/src/libs6/s6-ftrigrd.c
+@@ -18,6 +18,7 @@
+ #include <skalibs/tai.h>
+ #include <skalibs/djbunix.h>
+ #include <skalibs/iopause.h>
++#include <skalibs/sass.h>
+ #include <skalibs/sassserver.h>
+ 
+ #include "ftrigr-internal.h"
+@@ -102,6 +103,7 @@
+   p->flags = flags ;
+   p->prev = &ftrigio_head ;
+   p->next = ftrigio_head.next ;
++  p->next->prev = p ;
+   ftrigio_head.next = p ;
+   numio++ ;
+   (void)opcode ;
+@@ -137,6 +139,8 @@
+     if (!regexec(&p->re, p->sa.s + p->start, 0, 0, 0))
+     {
+       sassserver_async_success(a, p->id, p->flags, p->sa.s + p->start, p->sa.len - p->start) ;
++      /* sassserver has freed the query: drop the entry too, before its slot is reused */
++      if (!(p->flags & SASS_FLAG_KEEP)) return 0 ;
+       p->sa.len = p->start ;
+     }
+   }

@@ -24,11 +24,6 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
 
-# A namespace with more options than this below it is split: each child
-# namespace with at least SPLIT_MIN options moves to a page of its own.
-SPLIT_THRESHOLD = 60
-SPLIT_MIN = 8
-
 ADMONITIONS = ("note", "tip", "important", "warning", "caution")
 
 # Manual pages in sidebar order; others follow alphabetically.
@@ -115,26 +110,21 @@ class Page:
 
 
 def plan_option_pages(tree):
-    """Give each top-level name a page, and split big groups further."""
+    """One page per namespace: its own options, and links to the namespaces below it."""
     root = Page("Options", "options/index.html")
     pages = [root]
 
-    def make(node, parent):
-        page = Page(show_loc(node["loc"]), f"options/{anchor_id(node['loc'])}.html", node["loc"], parent=parent)
-        parent.subpages.append(page)
-        pages.append(page)
-        if node["kind"] == "group":
-            split = count_options(node["children"]) > SPLIT_THRESHOLD
-            for child in node["children"]:
-                if split and child["kind"] == "group" and count_options(child["children"]) >= SPLIT_MIN:
-                    make(child, page)
-                else:
-                    page.nodes.append(child)
-        else:
-            page.nodes.append(node)
+    def fill(page, nodes):
+        for node in nodes:
+            if node["kind"] == "group":
+                sub = Page(show_loc(node["loc"]), f"options/{anchor_id(node['loc'])}.html", node["loc"], parent=page)
+                page.subpages.append(sub)
+                pages.append(sub)
+                fill(sub, node["children"])
+            else:
+                page.nodes.append(node)
 
-    for node in tree:
-        make(node, root)
+    fill(root, tree)
     return root, pages
 
 
@@ -509,8 +499,15 @@ class Site:
         return f'<nav class="breadcrumbs">{" / ".join(parts)}</nav>'
 
     def render_option_page(self, page):
-        parent_len = max(len(page.loc) - 1, 0)
-        n = count_options(page.nodes) + sum(self.page_count(s) for s in page.subpages)
+        own = count_options(page.nodes)
+        below = sum(self.page_count(s) for s in page.subpages)
+        lede = f'{own} option{"s" if own != 1 else ""}' if own else "No options of its own"
+        if below:
+            lede += f", {below} in the namespaces below"
+        if any(x["subOptions"] for x in page.nodes):
+            lede += '. <button class="toggle-all" type="button">Expand all</button>'
+        else:
+            lede += "."
         subpage_list = ""
         if page.subpages:
             rows = "".join(
@@ -518,10 +515,10 @@ class Site:
                 for s in page.subpages
             )
             subpage_list = f'<h2 class="subpages-title">Namespaces</h2><ul class="subpages">{rows}</ul>'
+        title = f"<code>{esc(page.title)}</code>" if page.loc else esc(page.title)
+        crumbs = self.breadcrumbs(page) if page.parent else ""
         body = (
-            f"{self.breadcrumbs(page)}<h1><code>{esc(page.title)}</code></h1>"
-            f'<p class="lede">{n} option{"s" if n != 1 else ""}.'
-            f' <button class="toggle-all" type="button">Expand all</button></p>'
+            f'{crumbs}<h1>{title}</h1><p class="lede">{lede}</p>'
             f"{subpage_list}{self.render_nodes(page.nodes, len(page.loc), 0)}"
         )
         aside = self.outline(page.nodes, len(page.loc))
@@ -531,19 +528,6 @@ class Site:
 
     def page_count(self, page):
         return count_options(page.nodes) + sum(self.page_count(s) for s in page.subpages)
-
-    def render_options_index(self):
-        rows = "".join(
-            f'<li><a href="/{p.path}"><code>{esc(p.title)}</code></a> <span class="count">{self.page_count(p)}</span></li>'
-            for p in self.options_root.subpages
-        )
-        total = count_options(self.tree)
-        body = (
-            f"<h1>Options</h1><p class=\"lede\">{total} options, grouped by where they live in the module tree."
-            f" Sub-options are shown nested under the option that holds them.</p>"
-            f'<ul class="subpages">{rows}</ul>'
-        )
-        return self.layout("options/index.html", "Options", body, "options")
 
     # ---- output ------------------------------------------------------------
 
@@ -582,9 +566,8 @@ class Site:
             aside = f"<h2>On this page</h2><ul>{toc}</ul>" if toc else ""
             self.write(m["path"], self.layout(m["path"], m["title"], f'<article class="prose">{m["body"]}</article>', "manual", aside))
 
-        self.write("options/index.html", self.render_options_index())
         self.write("options.html", OLD_OPTIONS_REDIRECT)
-        for page in self.option_pages[1:]:
+        for page in self.option_pages:
             self.write(page.path, self.render_option_page(page))
 
 

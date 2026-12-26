@@ -1,8 +1,12 @@
 # harmonix
 
 <p align="center">
+  <img src="assets/harmonix-logo.svg" width="160" alt="harmonix logo">
+</p>
+
+<p align="center">
   <a href="https://nixos.org"><img src="https://img.shields.io/badge/Built_with-Nix-5277C3?logo=nixos&logoColor=white" alt="Built with Nix"></a>
-  <a href="https://discord.gg/nVe5Zkaypg"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://discord.gg/8bGhgD8MtB"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 `harmonix` — a daily-drivable experimental OS, a soft fork of [finix](https://github.com/finix-community/finix), supporting a variety of init systems and service managers. Harmonix can run finit, dinit, s6-rc (via s6-linux-init), runit, openrc, or systemd as both PID 1 and service manager, or use sinit or nxinit as PID 1 to host harmonix-rc or perp as the service manager.

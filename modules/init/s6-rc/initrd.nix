@@ -7,8 +7,9 @@
   ...
 }:
 let
+  s6Pkgs = pkgs.callPackage ../../../pkgs/s6 { };
   cfg = config.providers.services.initrd;
-  s6rc = pkgs.s6-rc;
+  s6rc = s6Pkgs.s6-rc;
   inherit (import ./database.nix { inherit pkgs lib; }) databaseFor;
 
   kindOf = unit: lib.head (lib.attrNames unit.type);
@@ -53,7 +54,7 @@ let
   child = pkgs.writeScript "s6-rc-initrd" ''
     #!/bin/sh
     set -e
-    PATH=${pkgs.s6}/bin:${s6rc}/bin:${pkgs.execline}/bin:/bin:/sbin
+    PATH=${s6Pkgs.s6}/bin:${s6rc}/bin:${pkgs.execline}/bin:/bin:/sbin
     export PATH
 
     mkdir -p ${scanDir}
@@ -73,7 +74,7 @@ let
   stop = pkgs.writeScript "s6-rc-initrd-stop" ''
     #!/bin/sh
     ${s6rc}/bin/s6-rc -l ${live} -v2 -bDa change || :
-    ${pkgs.s6}/bin/s6-svscanctl -t ${scanDir} || :
+    ${s6Pkgs.s6}/bin/s6-svscanctl -t ${scanDir} || :
   '';
 in
 {
@@ -106,7 +107,7 @@ in
       ++ cfg.lib.contentsOf "s6-rc" [
         "${references}"
         # s6-rc waits on the supervisors through it, by a path compiled in
-        "${pkgs.s6}/libexec/s6-ftrigrd"
+        "${s6Pkgs.s6}/libexec/s6-ftrigrd"
       ];
     })
   ];

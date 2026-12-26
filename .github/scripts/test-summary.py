@@ -27,32 +27,65 @@ SKIPPED_PREFIXES = ('no-initrd',)
 MATRIX_LIMIT = 256
 SHARDS = 4
 
-DISCOVER = r'''
+# Evaluating every test in one process holds all of them in memory at once, past a runner's
+# 16 GB. nix-eval-jobs evaluates them in workers, restarted once they outgrow their share.
+EVAL_WORKERS = 2
+EVAL_WORKER_MIB = 4096
+
+TESTS = r'''
 let
-  walk = path: value:
-    if builtins.isAttrs value then
-      if value ? drvPath then
-        [{ name = builtins.concatStringsSep "." path; drvPath = value.drvPath; }]
-      else builtins.concatLists (map
-        (name: walk (path ++ [name]) (builtins.getAttr name value))
-        (builtins.attrNames value))
-    else [];
-  tests = import ./tests {};
+  tests = import ROOT/tests {};
   prefixes = [ PREFIXES ];
   skipped = name: builtins.any
     (prefix: builtins.substring 0 (builtins.stringLength prefix) name == prefix) prefixes;
-in walk [] (builtins.removeAttrs tests
-  ([ SKIPPED ] ++ builtins.filter skipped (builtins.attrNames tests)))
-'''.replace('SKIPPED', ' '.join(f'"{s}"' for s in SKIPPED_SUITES)).replace(
+in builtins.removeAttrs tests
+  ([ SKIPPED ] ++ builtins.filter skipped (builtins.attrNames tests))
+'''.replace('ROOT', str(ROOT)).replace('SKIPPED', ' '.join(f'"{s}"' for s in SKIPPED_SUITES)).replace(
     'PREFIXES', ' '.join(f'"{p}"' for p in SKIPPED_PREFIXES))
 
 
-def list_tests():
+def eval_jobs():
+    """nix-eval-jobs, from PATH or the pinned nixpkgs."""
+    found = shutil.which('nix-eval-jobs')
+    if found:
+        return found
     out = subprocess.run(
-        ['nix-instantiate', '--eval', '--strict', '--json', '--read-write-mode', '--expr', DISCOVER],
+        ['nix-build', '--no-out-link', '-E', '(import (import ./lon.nix).nixpkgs {}).nix-eval-jobs'],
         cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout
-    names = [t['name'] for t in json.loads(out)]
+    ).stdout.strip()
+    return f'{out}/bin/nix-eval-jobs'
+
+
+def discover(stderr=None):
+    """Every test as {name, drvPath}, sorted by attribute path."""
+    proc = subprocess.run(
+        [eval_jobs(), '--impure', '--force-recurse', '--workers', str(EVAL_WORKERS),
+         '--max-memory-size', str(EVAL_WORKER_MIB), '--expr', TESTS],
+        cwd=ROOT, stdout=subprocess.PIPE, stderr=stderr, text=True,
+    )
+    tests, errors = [], []
+    for line in proc.stdout.splitlines():
+        job = json.loads(line)
+        name = '.'.join(job['attrPath'])
+        if 'error' in job:
+            errors.append(f'{name}: {job["error"]}')
+        else:
+            tests.append((job['attrPath'], {'name': name, 'drvPath': job['drvPath']}))
+    if proc.returncode or errors:
+        raise RuntimeError('Test discovery failed:\n' + '\n'.join(errors or [f'exit {proc.returncode}']))
+    return [t for _, t in sorted(tests, key=lambda t: t[0])]
+
+
+def discover_one(name):
+    """One test as {name, drvPath}, evaluating only that test."""
+    path = ' '.join(json.dumps(p) for p in name.split('.'))
+    expr = (f'let t = builtins.foldl\' (s: n: s.${{n}}) (import {ROOT}/tests {{}}) [ {path} ]; '
+            f'in {{ name = {json.dumps(name)}; drvPath = t.drvPath; }}')
+    return ['nix-instantiate', '--eval', '--strict', '--json', '--read-write-mode', '--expr', expr]
+
+
+def list_tests():
+    names = [t['name'] for t in discover()]
 
     # GitHub runs at most MATRIX_LIMIT jobs from one matrix, so pr-tests.yml runs SHARDS of them
     size = -(-len(names) // SHARDS)
@@ -371,13 +404,17 @@ def main():
         timeout = int(os.environ.get('TEST_SUMMARY_BUILD_TIMEOUT', '7200'))
         if timeout <= 0:
             raise ValueError('TEST_SUMMARY_BUILD_TIMEOUT must be a positive integer')
-        rc, _ = command(
-            ['nix-instantiate', '--eval', '--strict', '--json', '--read-write-mode', '--expr', DISCOVER],
-            artifact_dir, 'discovery', 1800,
-        )
-        if rc:
-            raise RuntimeError('Test discovery failed:\n' + excerpt(artifact_dir / 'discovery.stderr.log'))
-        tests = json.loads(read_small(artifact_dir / 'discovery.stdout.log'))
+        only = os.environ.get('TEST_SUMMARY_ONLY')
+        if only:
+            # a VM job evaluates its own test, not the whole suite
+            rc, _ = command(discover_one(only), artifact_dir, 'discovery', 1800)
+            if rc:
+                raise RuntimeError(f'Unknown test or evaluation failed: {only}\n'
+                                   + excerpt(artifact_dir / 'discovery.stderr.log'))
+            tests = [json.loads(read_small(artifact_dir / 'discovery.stdout.log'))]
+        else:
+            with open(artifact_dir / 'discovery.stderr.log', 'w', encoding='utf-8') as log:
+                tests = discover(stderr=log)
         if not isinstance(tests, list) or not tests:
             raise ValueError('Discovery returned no test derivations')
         for test in tests:
@@ -386,11 +423,6 @@ def main():
                     or not test['drvPath'].startswith('/nix/store/')
                     or not test['drvPath'].endswith('.drv')):
                 raise ValueError('Discovery returned an invalid test derivation')
-        only = os.environ.get('TEST_SUMMARY_ONLY')
-        if only:
-            tests = [t for t in tests if t['name'] == only]
-            if not tests:
-                raise ValueError(f'Unknown test: {only}')
         fail_fast = os.environ.get('TEST_SUMMARY_FAIL_FAST', '1').strip().lower() not in (
             '0', 'false', 'no', 'off', '',
         )

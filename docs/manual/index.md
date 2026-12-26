@@ -1,6 +1,10 @@
 # harmonix
 
 <p align="center">
+  <img src="harmonix-logo.svg" width="160" alt="harmonix logo">
+</p>
+
+<p align="center">
   <a href="https://nixos.org"><img src="https://img.shields.io/badge/Built_with-Nix-5277C3?logo=nixos&logoColor=white" alt="Built with Nix"></a>
   <a href="https://discord.gg/8bGhgD8MtB"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>

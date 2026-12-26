@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fonts.fontconfig.defaultFonts · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html" aria-current=page><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/fonts.html">fonts</a> / <a href="../options/fonts.fontconfig.html">fonts.fontconfig</a> / <span>fonts.fontconfig.defaultFonts</span></nav><h1><code>fonts.fontconfig.defaultFonts</code></h1><p class="lede">4 options.</p><section class="option depth-0" id="fonts.fontconfig.defaultFonts.emoji"><div class="option-head"><a class="option-name" href="#fonts.fontconfig.defaultFonts.emoji"><code><span class="path-head">fonts.fontconfig.defaultFonts.</span><span class="path-tail">emoji</span></code></a></div><div class="option-desc"><p>System-wide default emoji font(s). Multiple fonts may be listed
+in case a font does not support all emoji.</p>
+<p>Note that fontconfig matches color emoji fonts preferentially,
+so if you want to use a black and white font while having
+a color font installed (eg. Noto Color Emoji installed alongside
+Noto Emoji), fontconfig will still choose the color font even
+when it is later in the list.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"Noto Color Emoji"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/fonts/fontconfig.nix#L372">&lt;harmonix/modules/fonts/fontconfig.nix&gt;:372</a></dd></dl></section><section class="option depth-0" id="fonts.fontconfig.defaultFonts.monospace"><div class="option-head"><a class="option-name" href="#fonts.fontconfig.defaultFonts.monospace"><code><span class="path-head">fonts.fontconfig.defaultFonts.</span><span class="path-tail">monospace</span></code></a></div><div class="option-desc"><p>System-wide default monospace font(s). Multiple fonts may be
+listed in case multiple languages must be supported.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"DejaVu Sans Mono"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/fonts/fontconfig.nix#L345">&lt;harmonix/modules/fonts/fontconfig.nix&gt;:345</a></dd></dl></section><section class="option depth-0" id="fonts.fontconfig.defaultFonts.sansSerif"><div class="option-head"><a class="option-name" href="#fonts.fontconfig.defaultFonts.sansSerif"><code><span class="path-head">fonts.fontconfig.defaultFonts.</span><span class="path-tail">sansSerif</span></code></a></div><div class="option-desc"><p>System-wide default sans serif font(s). Multiple fonts may be
+listed in case multiple languages must be supported.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"DejaVu Sans"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/fonts/fontconfig.nix#L354">&lt;harmonix/modules/fonts/fontconfig.nix&gt;:354</a></dd></dl></section><section class="option depth-0" id="fonts.fontconfig.defaultFonts.serif"><div class="option-head"><a class="option-name" href="#fonts.fontconfig.defaultFonts.serif"><code><span class="path-head">fonts.fontconfig.defaultFonts.</span><span class="path-tail">serif</span></code></a></div><div class="option-desc"><p>System-wide default serif font(s). Multiple fonts may be listed
+in case multiple languages must be supported.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"DejaVu Serif"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/fonts/fontconfig.nix#L363">&lt;harmonix/modules/fonts/fontconfig.nix&gt;:363</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#fonts.fontconfig.defaultFonts.emoji">emoji</a></li><li><a href="#fonts.fontconfig.defaultFonts.monospace">monospace</a></li><li><a href="#fonts.fontconfig.defaultFonts.sansSerif">sansSerif</a></li><li><a href="#fonts.fontconfig.defaultFonts.serif">serif</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

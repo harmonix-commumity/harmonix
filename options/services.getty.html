@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.getty · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.getty</span></nav><h1><code>services.getty</code></h1><p class="lede">6 options.</p><section class="option depth-0" id="services.getty.args"><div class="option-head"><a class="option-name" href="#services.getty.args"><code><span class="path-head">services.getty.</span><span class="path-tail">args</span></code></a></div><div class="option-desc"><p>How <a href="../options/services.getty.html#services.getty.package"><code class="role-option">services.getty.package</code></a> is invoked: <code>&quot;agetty&quot;</code>, <code>&quot;busybox&quot;</code>, or a function
+from <code>{ device, login, autologin, extraArgs }</code> to its argument list. Must match the
+package.</p>
+<p><code>autologin</code> is a user name or <code>null</code>. A getty without autologin should throw when it is
+set.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">(function that evaluates to a(n) list of string) or (one of &quot;agetty&quot;, &quot;busybox&quot;) convertible to it</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"agetty"</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">{</span>
+  <span class="ss">package</span> <span class="o">=</span> pkgs<span class="o">.</span>busybox <span class="o">//</span> <span class="p">{</span> meta<span class="o">.</span><span class="ss">mainProgram</span> <span class="o">=</span> <span class="s2">"getty"</span><span class="p">;</span> <span class="p">};</span>
+  <span class="ss">args</span> <span class="o">=</span> <span class="s2">"busybox"</span><span class="p">;</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L46">&lt;harmonix/modules/services/getty/default.nix&gt;:46</a></dd></dl></section><section class="option depth-0" id="services.getty.autologinUser"><div class="option-head"><a class="option-name" href="#services.getty.autologinUser"><code><span class="path-head">services.getty.</span><span class="path-tail">autologinUser</span></code></a></div><div class="option-desc"><p>A user to log in as on the first of <code class="role-option">ttys</code>, with no password.</p>
+<p>Anyone with physical access gets that user's session.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">null or string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">null</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"bella"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L91">&lt;harmonix/modules/services/getty/default.nix&gt;:91</a></dd></dl></section><section class="option depth-0" id="services.getty.enable"><div class="option-head"><a class="option-name" href="#services.getty.enable"><code><span class="path-head">services.getty.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <code>getty</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L25">&lt;harmonix/modules/services/getty/default.nix&gt;:25</a></dd></dl></section><section class="option depth-0" id="services.getty.extraArgs"><div class="option-head"><a class="option-name" href="#services.getty.extraArgs"><code><span class="path-head">services.getty.</span><span class="path-tail">extraArgs</span></code></a></div><div class="option-desc"><p>Additional arguments to pass to <a href="../options/services.getty.html#services.getty.package"><code class="role-option">services.getty.package</code></a>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span> <span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L65">&lt;harmonix/modules/services/getty/default.nix&gt;:65</a></dd></dl></section><section class="option depth-0" id="services.getty.package"><div class="option-head"><a class="option-name" href="#services.getty.package"><code><span class="path-head">services.getty.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>getty</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">null or package</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">null</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>util-linux <span class="o">//</span> <span class="p">{</span>
+  <span class="ss">mainProgram</span> <span class="o">=</span> <span class="s2">"agetty"</span><span class="p">;</span>
+<span class="p">};</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L33">&lt;harmonix/modules/services/getty/default.nix&gt;:33</a></dd></dl></section><section class="option depth-0" id="services.getty.ttys"><div class="option-head"><a class="option-name" href="#services.getty.ttys"><code><span class="path-head">services.getty.</span><span class="path-tail">ttys</span></code></a></div><div class="option-desc"><p>The list of tty devices on which to start a login prompt.</p>
+<p>Each is the unit <code>tty-&lt;device&gt;</code>, defined at <code>mkDefault</code>. Anything else that runs on a
+terminal, such as a display manager, claims it by defining that unit.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"tty1"</span>
+  <span class="s2">"tty2"</span>
+  <span class="s2">"tty3"</span>
+  <span class="s2">"tty4"</span>
+  <span class="s2">"tty5"</span>
+  <span class="s2">"tty6"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/getty/default.nix#L73">&lt;harmonix/modules/services/getty/default.nix&gt;:73</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.getty.args">args</a></li><li><a href="#services.getty.autologinUser">autologinUser</a></li><li><a href="#services.getty.enable">enable</a></li><li><a href="#services.getty.extraArgs">extraArgs</a></li><li><a href="#services.getty.package">package</a></li><li><a href="#services.getty.ttys">ttys</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

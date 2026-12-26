@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.fwupd · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.fwupd</span></nav><h1><code>services.fwupd</code></h1><p class="lede">5 options. <button class="toggle-all" type="button">Expand all</button></p><section class="option depth-0" id="services.fwupd.debug"><div class="option-head"><a class="option-name" href="#services.fwupd.debug"><code><span class="path-head">services.fwupd.</span><span class="path-tail">debug</span></code></a></div><div class="option-desc"><p>Whether to enable debug logging.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/fwupd/default.nix#L36">&lt;harmonix/modules/services/fwupd/default.nix&gt;:36</a></dd></dl></section><section class="option depth-0" id="services.fwupd.enable"><div class="option-head"><a class="option-name" href="#services.fwupd.enable"><code><span class="path-head">services.fwupd.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://fwupd.org/">fwupd</a> as a system service.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/fwupd/default.nix#L19">&lt;harmonix/modules/services/fwupd/default.nix&gt;:19</a></dd></dl></section><section class="option depth-0" id="services.fwupd.package"><div class="option-head"><a class="option-name" href="#services.fwupd.package"><code><span class="path-head">services.fwupd.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>fwupd</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>fwupd</code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/fwupd/default.nix#L27">&lt;harmonix/modules/services/fwupd/default.nix&gt;:27</a></dd></dl></section><section class="option depth-0" id="services.fwupd.settings"><div class="option-head"><a class="option-name" href="#services.fwupd.settings"><code><span class="path-head">services.fwupd.</span><span class="path-tail">settings</span></code></a><span class="badge sub">1 sub-option</span></div><div class="option-desc"><p><code>fwupd</code> configuration. See <a href="https://man.archlinux.org/man/fwupd.conf.5"><code class="role-manpage">fwupd.conf(5)</code></a>
+for additional details.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">open submodule of attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string) or a non-empty list of them)</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/fwupd/default.nix#L44">&lt;harmonix/modules/services/fwupd/default.nix&gt;:44</a></dd></dl><details class="variant" open><summary>Options of <code>services.fwupd.settings</code> <span class="count">1</span></summary><div class="children"><section class="group" id="services.fwupd.settings.fwupd"><h2 class="group-name"><a href="#services.fwupd.settings.fwupd"><code><span class="path-head">services.fwupd.settings.</span><span class="path-tail">fwupd</span></code></a></h2><section class="option depth-1" id="services.fwupd.settings.fwupd.IdleTimeout"><div class="option-head"><a class="option-name" href="#services.fwupd.settings.fwupd.IdleTimeout"><code><span class="path-head">services.fwupd.settings.fwupd.</span><span class="path-tail">IdleTimeout</span></code></a></div><div class="option-desc"><p>Idle timeout in seconds before the daemon exits.
+Set to <code>0</code> to disable.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">0</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/fwupd/default.nix#L49">&lt;harmonix/modules/services/fwupd/default.nix&gt;:49</a></dd></dl></section></section></div></details></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.fwupd.debug">debug</a></li><li><a href="#services.fwupd.enable">enable</a></li><li><a href="#services.fwupd.package">package</a></li><li><details open><summary><a href="#services.fwupd.settings">settings</a></summary><ul><li><details><summary><a href="#services.fwupd.settings.fwupd">fwupd</a></summary><ul><li><a href="#services.fwupd.settings.fwupd.IdleTimeout">IdleTimeout</a></li></ul></details></li></ul></details></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

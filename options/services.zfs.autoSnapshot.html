@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.zfs.autoSnapshot · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <a href="../options/services.zfs.html">services.zfs</a> / <span>services.zfs.autoSnapshot</span></nav><h1><code>services.zfs.autoSnapshot</code></h1><p class="lede">7 options.</p><section class="option depth-0" id="services.zfs.autoSnapshot.daily"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.daily"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">daily</span></code></a></div><div class="option-desc"><p>Number of daily auto-snapshots that you wish to keep.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">7</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L62">&lt;harmonix/modules/services/zfs/default.nix&gt;:62</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.enable"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.enable"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Enable the (OpenSolaris-compatible) ZFS auto-snapshotting service.
+Note that you must set the <code>com.sun:auto-snapshot</code>
+property to <code>true</code> on all datasets which you wish
+to auto-snapshot.</p>
+<p>You can override a child dataset to use, or not use auto-snapshotting
+by setting its flag with the given interval:
+<code>zfs set com.sun:auto-snapshot:weekly=false DATASET</code></p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L12">&lt;harmonix/modules/services/zfs/default.nix&gt;:12</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.flags"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.flags"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">flags</span></code></a></div><div class="option-desc"><p>Flags to pass to the zfs-auto-snapshot command.</p>
+<p>Run <code>zfs-auto-snapshot</code> (without any arguments) to
+see available flags.</p>
+<p>If it's not too inconvenient for snapshots to have timestamps in UTC,
+it is suggested that you append <code>--utc</code> to the list
+of default options (see example).</p>
+<p>Otherwise, snapshot names can cause name conflicts or apparent time
+reversals due to daylight savings, timezone or other date/time changes.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"-k -p"</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"-k -p --utc"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L27">&lt;harmonix/modules/services/zfs/default.nix&gt;:27</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.frequent"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.frequent"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">frequent</span></code></a></div><div class="option-desc"><p>Number of frequent (15-minute) auto-snapshots that you wish to keep.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">4</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L46">&lt;harmonix/modules/services/zfs/default.nix&gt;:46</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.hourly"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.hourly"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">hourly</span></code></a></div><div class="option-desc"><p>Number of hourly auto-snapshots that you wish to keep.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">24</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L54">&lt;harmonix/modules/services/zfs/default.nix&gt;:54</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.monthly"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.monthly"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">monthly</span></code></a></div><div class="option-desc"><p>Number of monthly auto-snapshots that you wish to keep.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">12</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L78">&lt;harmonix/modules/services/zfs/default.nix&gt;:78</a></dd></dl></section><section class="option depth-0" id="services.zfs.autoSnapshot.weekly"><div class="option-head"><a class="option-name" href="#services.zfs.autoSnapshot.weekly"><code><span class="path-head">services.zfs.autoSnapshot.</span><span class="path-tail">weekly</span></code></a></div><div class="option-desc"><p>Number of weekly auto-snapshots that you wish to keep.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">signed integer</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="mi">4</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/zfs/default.nix#L70">&lt;harmonix/modules/services/zfs/default.nix&gt;:70</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.zfs.autoSnapshot.daily">daily</a></li><li><a href="#services.zfs.autoSnapshot.enable">enable</a></li><li><a href="#services.zfs.autoSnapshot.flags">flags</a></li><li><a href="#services.zfs.autoSnapshot.frequent">frequent</a></li><li><a href="#services.zfs.autoSnapshot.hourly">hourly</a></li><li><a href="#services.zfs.autoSnapshot.monthly">monthly</a></li><li><a href="#services.zfs.autoSnapshot.weekly">weekly</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

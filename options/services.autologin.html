@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.autologin · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.autologin</span></nav><h1><code>services.autologin</code></h1><p class="lede">3 options.</p><section class="option depth-0" id="services.autologin.command"><div class="option-head"><a class="option-name" href="#services.autologin.command"><code><span class="path-head">services.autologin.</span><span class="path-tail">command</span></code></a></div><div class="option-desc"><p>Command to execute once <code class="role-option">user</code> is logged in on <code>tty1</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">absolute path</code></dd><dt>Example</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>writeShellScript <span class="s2">"autologin.sh"</span> <span class="s s-Multiline">''</span>
+<span class="s s-Multiline">  exec </span><span class="si">${</span>pkgs<span class="o">.</span>dbus<span class="si">}</span><span class="s s-Multiline">/bin/dbus-run-session -- </span><span class="si">${</span>lib<span class="o">.</span>getExe pkgs<span class="o">.</span>labwc<span class="si">}</span>
+<span class="s s-Multiline">''</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/autologin/default.nix#L43">&lt;harmonix/modules/services/autologin/default.nix&gt;:43</a></dd></dl></section><section class="option depth-0" id="services.autologin.enable"><div class="option-head"><a class="option-name" href="#services.autologin.enable"><code><span class="path-head">services.autologin.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://git.sr.ht/~kennylevinsen/autologin">autologin</a> as a system service.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/autologin/default.nix#L24">&lt;harmonix/modules/services/autologin/default.nix&gt;:24</a></dd></dl></section><section class="option depth-0" id="services.autologin.user"><div class="option-head"><a class="option-name" href="#services.autologin.user"><code><span class="path-head">services.autologin.</span><span class="path-tail">user</span></code></a></div><div class="option-desc"><p>User account under which <code>autologin</code> runs.</p>
+<p>::: {.note}
+You are responsible for ensuring the user exists before the <code>autologin</code> service starts.
+:::</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/autologin/default.nix#L32">&lt;harmonix/modules/services/autologin/default.nix&gt;:32</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.autologin.command">command</a></li><li><a href="#services.autologin.enable">enable</a></li><li><a href="#services.autologin.user">user</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

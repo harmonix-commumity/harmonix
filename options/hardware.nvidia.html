@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hardware.nvidia · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html" aria-current=page><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/hardware.html">hardware</a> / <span>hardware.nvidia</span></nav><h1><code>hardware.nvidia</code></h1><p class="lede">5 options, 12 in the namespaces below.</p><h2 class="subpages-title">Namespaces</h2><ul class="subpages"><li><a href="../options/hardware.nvidia.gsp.html"><code>hardware.nvidia.gsp</code></a> <span class="count">1</span></li><li><a href="../options/hardware.nvidia.modesetting.html"><code>hardware.nvidia.modesetting</code></a> <span class="count">1</span></li><li><a href="../options/hardware.nvidia.power.html"><code>hardware.nvidia.power</code></a> <span class="count">3</span></li><li><a href="../options/hardware.nvidia.prime.html"><code>hardware.nvidia.prime</code></a> <span class="count">7</span></li></ul><section class="option depth-0" id="hardware.nvidia.enable"><div class="option-head"><a class="option-name" href="#hardware.nvidia.enable"><code><span class="path-head">hardware.nvidia.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable NVIDIA driver support.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/video/nvidia.nix#L76">&lt;harmonix/modules/hardware/video/nvidia.nix&gt;:76</a></dd></dl></section><section class="option depth-0" id="hardware.nvidia.kernelModule"><div class="option-head"><a class="option-name" href="#hardware.nvidia.kernelModule"><code><span class="path-head">hardware.nvidia.</span><span class="path-tail">kernelModule</span></code></a></div><div class="option-desc"><p>Which NVIDIA kernel module to use: the &quot;open&quot; source GPU kernel
+modules (recommended on Turing and later GPUs, required on the newest
+GPUs) or the &quot;closed&quot; proprietary ones.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">one of &quot;open&quot;, &quot;closed&quot;</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"closed"</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"open"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/video/nvidia.nix#L156">&lt;harmonix/modules/hardware/video/nvidia.nix&gt;:156</a></dd></dl></section><section class="option depth-0" id="hardware.nvidia.package"><div class="option-head"><a class="option-name" href="#hardware.nvidia.package"><code><span class="path-head">hardware.nvidia.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The NVIDIA driver package to use.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">unspecified value</code></dd><dt>Default</dt><dd><pre class="value"><code>config<span class="o">.</span>boot<span class="o">.</span>kernelPackages<span class="o">.</span>nvidiaPackages<span class="o">.</span>stable</code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"config.boot.kernelPackages.nvidiaPackages.legacy_470"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/video/nvidia.nix#L145">&lt;harmonix/modules/hardware/video/nvidia.nix&gt;:145</a></dd></dl></section><section class="option depth-0" id="hardware.nvidia.reduceTearing"><div class="option-head"><a class="option-name" href="#hardware.nvidia.reduceTearing"><code><span class="path-head">hardware.nvidia.</span><span class="path-tail">reduceTearing</span></code></a></div><div class="option-desc"><p>Reduce screen tearing on displays connected directly to the NVIDIA GPU by
+enabling its full composition pipeline. This sets the
+<code>ForceFullCompositionPipeline</code> metamode and, alongside it, disables
+indirect GLX and enables triple buffering on the X screen.</p>
+<p>Trade-offs: it forces the screen to be redrawn even when nothing changed,
+which can reduce the performance of OpenGL/fullscreen applications (and
+has been reported to cause issues with WebGL), and it increases the time
+the driver takes to clock down after load.</p>
+<p>See <a href="https://wiki.archlinux.org/title/NVIDIA/Troubleshooting#Avoid_screen_tearing_on_Xorg">https://wiki.archlinux.org/title/NVIDIA/Troubleshooting#Avoid_screen_tearing_on_Xorg</a>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/programs/xorg/nvidia.nix#L29">&lt;harmonix/modules/programs/xorg/nvidia.nix&gt;:29</a></dd></dl></section><section class="option depth-0" id="hardware.nvidia.videoAcceleration"><div class="option-head"><a class="option-name" href="#hardware.nvidia.videoAcceleration"><code><span class="path-head">hardware.nvidia.</span><span class="path-tail">videoAcceleration</span></code></a></div><div class="option-desc"><p>Whether to enable video acceleration (VA-API).</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">true</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/video/nvidia.nix#L179">&lt;harmonix/modules/hardware/video/nvidia.nix&gt;:179</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#hardware.nvidia.enable">enable</a></li><li><a href="#hardware.nvidia.kernelModule">kernelModule</a></li><li><a href="#hardware.nvidia.package">package</a></li><li><a href="#hardware.nvidia.reduceTearing">reduceTearing</a></li><li><a href="#hardware.nvidia.videoAcceleration">videoAcceleration</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

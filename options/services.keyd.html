@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.keyd · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.keyd</span></nav><h1><code>services.keyd</code></h1><p class="lede">7 options. <button class="toggle-all" type="button">Expand all</button></p><section class="option depth-0" id="services.keyd.debug"><div class="option-head"><a class="option-name" href="#services.keyd.debug"><code><span class="path-head">services.keyd.</span><span class="path-tail">debug</span></code></a></div><div class="option-desc"><p>Whether to enable debug logging.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L103">&lt;harmonix/modules/services/keyd/default.nix&gt;:103</a></dd></dl></section><section class="option depth-0" id="services.keyd.enable"><div class="option-head"><a class="option-name" href="#services.keyd.enable"><code><span class="path-head">services.keyd.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://github.com/rvaiya/keyd">keyd</a> as a system service.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L86">&lt;harmonix/modules/services/keyd/default.nix&gt;:86</a></dd></dl></section><section class="option depth-0" id="services.keyd.keyboards"><div class="option-head"><a class="option-name" href="#services.keyd.keyboards"><code><span class="path-head">services.keyd.</span><span class="path-tail">keyboards</span></code></a><span class="badge sub">3 sub-options</span></div><div class="option-desc"><p><code>keyd</code> configuration. See <a href="https://man.archlinux.org/man/extra/keyd/keyd.1"><code class="role-manpage">keyd(1)</code></a>
+for additional details.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">attribute set of (submodule)</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">{</span>
+  <span class="ss">default</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">ids</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"*"</span> <span class="p">];</span>
+    <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="ss">main</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="ss">capslock</span> <span class="o">=</span> <span class="s2">"overload(control, esc)"</span><span class="p">;</span>
+      <span class="p">};</span>
+    <span class="p">};</span>
+  <span class="p">};</span>
+  <span class="ss">externalKeyboard</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">ids</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"1ea7:0907"</span> <span class="p">];</span>
+    <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="ss">main</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="ss">esc</span> <span class="o">=</span> capslock<span class="p">;</span>
+      <span class="p">};</span>
+    <span class="p">};</span>
+  <span class="p">};</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L111">&lt;harmonix/modules/services/keyd/default.nix&gt;:111</a></dd></dl><details class="variant" open><summary>Options of <code>services.keyd.keyboards.&lt;name&gt;</code> <span class="count">3</span></summary><div class="children"><section class="option depth-1" id="services.keyd.keyboards._name_.extraConfig"><div class="option-head"><a class="option-name" href="#services.keyd.keyboards._name_.extraConfig"><code><span class="path-head">services.keyd.keyboards.&lt;name&gt;.</span><span class="path-tail">extraConfig</span></code></a></div><div class="option-desc"><p>Extra configuration that is appended to the end of the file.
+<strong>Do not</strong> write <code>ids</code> section here, use a separate option for it.
+You can use this option to define compound layers that must always be defined after the layer they are comprised.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">strings concatenated with &quot;\n&quot;</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">""</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s s-Multiline">''</span>
+<span class="s s-Multiline">  [control+shift]</span>
+<span class="s s-Multiline">  h = left</span>
+<span class="s s-Multiline">''</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L66">&lt;harmonix/modules/services/keyd/default.nix&gt;:66</a></dd></dl></section><section class="option depth-1" id="services.keyd.keyboards._name_.ids"><div class="option-head"><a class="option-name" href="#services.keyd.keyboards._name_.ids"><code><span class="path-head">services.keyd.keyboards.&lt;name&gt;.</span><span class="path-tail">ids</span></code></a></div><div class="option-desc"><p>Device identifiers, as shown by <a href="https://man.archlinux.org/man/extra/keyd/keyd.1"><code class="role-manpage">keyd(1)</code></a>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">""</span>
+<span class="p">]</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"*"</span>
+  <span class="s2">"-0123:0456"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L30">&lt;harmonix/modules/services/keyd/default.nix&gt;:30</a></dd></dl></section><section class="option depth-1" id="services.keyd.keyboards._name_.settings"><div class="option-head"><a class="option-name" href="#services.keyd.keyboards._name_.settings"><code><span class="path-head">services.keyd.keyboards.&lt;name&gt;.</span><span class="path-tail">settings</span></code></a></div><div class="option-desc"><p>Configuration, except <code>ids</code> section, that is written to <code class="role-file">/etc/keyd/&lt;keyboard&gt;.conf</code>.
+Appropriate names can be used to write non-alpha keys, for example &quot;equal&quot; instead of &quot;=&quot; sign (see <a href="https://github.com/NixOS/nixpkgs/issues/236622">https://github.com/NixOS/nixpkgs/issues/236622</a>).
+See <a href="https://github.com/rvaiya/keyd">https://github.com/rvaiya/keyd</a> for how to configure.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string))</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">{</span>
+  <span class="ss">main</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">capslock</span> <span class="o">=</span> <span class="s2">"overload(control,esc)"</span><span class="p">;</span>
+    <span class="ss">rightalt</span> <span class="o">=</span> <span class="s2">"layer(rightalt)"</span><span class="p">;</span>
+  <span class="p">};</span>
+  <span class="ss">rightalt</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">h</span> <span class="o">=</span> <span class="s2">"left"</span><span class="p">;</span>
+    <span class="ss">j</span> <span class="o">=</span> <span class="s2">"down"</span><span class="p">;</span>
+    <span class="ss">k</span> <span class="o">=</span> <span class="s2">"up"</span><span class="p">;</span>
+    <span class="ss">l</span> <span class="o">=</span> <span class="s2">"right"</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L42">&lt;harmonix/modules/services/keyd/default.nix&gt;:42</a></dd></dl></section></div></details></section><section class="option depth-0" id="services.keyd.package"><div class="option-head"><a class="option-name" href="#services.keyd.package"><code><span class="path-head">services.keyd.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>keyd</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>keyd</code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/keyd/default.nix#L94">&lt;harmonix/modules/services/keyd/default.nix&gt;:94</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.keyd.debug">debug</a></li><li><a href="#services.keyd.enable">enable</a></li><li><details open><summary><a href="#services.keyd.keyboards">keyboards</a></summary><ul><li><a href="#services.keyd.keyboards._name_.extraConfig">extraConfig</a></li><li><a href="#services.keyd.keyboards._name_.ids">ids</a></li><li><a href="#services.keyd.keyboards._name_.settings">settings</a></li></ul></details></li><li><a href="#services.keyd.package">package</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>providers.services.user · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html" aria-current=page><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/providers.html">providers</a> / <a href="../options/providers.services.html">providers.services</a> / <span>providers.services.user</span></nav><h1><code>providers.services.user</code></h1><p class="lede">4 options.</p><section class="option depth-0" id="providers.services.user.backend"><div class="option-head"><a class="option-name" href="#providers.services.user.backend"><code><span class="path-head">providers.services.user.</span><span class="path-tail">backend</span></code></a></div><div class="option-desc"><p>The implementation supervising users' units, or null for none. Each user's session
+starts its own instance. A user follows it unless
+<a href="../options/providers.services.html#providers.services.users._name_.backend"><code class="role-option">providers.services.users.&lt;name&gt;.backend</code></a> says otherwise.</p>
+<p>It may differ from <a href="../options/providers.services.html#providers.services.backend"><code class="role-option">providers.services.backend</code></a>. Only implementations that can
+run as a user are accepted.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">null or one of &quot;dinit&quot;, &quot;systemd&quot;, &quot;s6-rc&quot;, &quot;runit&quot;, &quot;perp&quot;, &quot;openrc&quot;, &quot;harmonix-rc&quot;</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">null</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/providers/services/users.nix#L155">&lt;harmonix/modules/providers/services/users.nix&gt;:155</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/dinit/providers.services.nix#L174">&lt;harmonix/modules/init/dinit/providers.services.nix&gt;:174</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/systemd/default.nix#L649">&lt;harmonix/modules/init/systemd/default.nix&gt;:649</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/s6-rc/default.nix#L259">&lt;harmonix/modules/init/s6-rc/default.nix&gt;:259</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/runit/default.nix#L183">&lt;harmonix/modules/init/runit/default.nix&gt;:183</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/perp/default.nix#L174">&lt;harmonix/modules/init/perp/default.nix&gt;:174</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/openrc/default.nix#L272">&lt;harmonix/modules/init/openrc/default.nix&gt;:272</a><br><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/init/harmonix-rc/default.nix#L61">&lt;harmonix/modules/init/harmonix-rc/default.nix&gt;:61</a></dd></dl></section><section class="option depth-0" id="providers.services.user.sessionCommand"><div class="option-head"><a class="option-name" href="#providers.services.user.sessionCommand"><code><span class="path-head">providers.services.user.</span><span class="path-tail">sessionCommand</span></code></a><span class="badge">read-only</span></div><div class="option-desc"><p>Builds the <code>Exec=</code> line for a session entry (a <code>.desktop</code> file in
+<code>share/wayland-sessions</code> or <code>share/xsessions</code>):</p>
+<pre><code class="language-nix"><span class="ss">Exec</span><span class="o">=</span><span class="si">${</span>config<span class="o">.</span>providers<span class="o">.</span>services<span class="o">.</span>user<span class="o">.</span>sessionCommand <span class="p">{</span>
+  <span class="ss">payload</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span>lib<span class="o">.</span>getExe cfg<span class="o">.</span>package<span class="p">)</span> <span class="p">];</span>
+  <span class="ss">sessionEnv</span> <span class="o">=</span> config<span class="o">.</span>providers<span class="o">.</span>services<span class="o">.</span>user<span class="o">.</span>waylandSessionEnv<span class="p">;</span>
+  <span class="ss">log</span> <span class="o">=</span> <span class="s2">"sway"</span><span class="p">;</span>
+<span class="p">}</span><span class="si">}</span>
+</code></pre>
+<p><code>payload</code> is an argv. <code>sessionEnv</code> and <code>log</code> map to the launcher's <code>--session-env</code> and
+<code>--log</code>, and are omitted when null.</p>
+<p>With <a href="../options/providers.services.html#providers.services.users"><code class="role-option">providers.services.users</code></a> set, the payload runs under the session
+launcher. Otherwise it runs under <code>dbus-run-session</code>, and <code>sessionEnv</code> and <code>log</code> are
+ignored.</p>
+<p>X sessions need no <code>sessionEnv</code>: the display manager sets <code>DISPLAY</code> beforehand.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">function that evaluates to a(n) string</code></dd><dt>Default</dt><dd><p>a function building a session entry's <code>Exec=</code></p>
+</dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/providers/services/users.nix#L288">&lt;harmonix/modules/providers/services/users.nix&gt;:288</a></dd></dl></section><section class="option depth-0" id="providers.services.user.sessionLauncher"><div class="option-head"><a class="option-name" href="#providers.services.user.sessionLauncher"><code><span class="path-head">providers.services.user.</span><span class="path-tail">sessionLauncher</span></code></a><span class="badge">read-only</span></div><div class="option-desc"><p>What a login session runs instead of running its payload directly:</p>
+<pre><code>sessionLauncher [--user &lt;name&gt;] [--session-env &lt;program&gt;] [--log &lt;name&gt;] -- &lt;payload&gt; [args...]
+</code></pre>
+<p>In order, it:</p>
+<ol>
+<li>starts a session bus, if <a href="../options/services.dbus.html#services.dbus.enable"><code class="role-option">services.dbus.enable</code></a> is set and there is none;</li>
+<li>starts the payload;</li>
+<li>runs <code>--session-env</code> until it succeeds, and exports the <code>NAME=VALUE</code> lines it prints;</li>
+<li>starts the user's supervisor;</li>
+<li>when the payload exits, stops the supervisor, then the bus.</li>
+</ol>
+<p>The exit status is the payload's.</p>
+<ul>
+<li><code>--user</code> defaults to the user the launcher runs as.</li>
+<li><code>--log</code> pipes the payload's, supervisor's and bus's output to the user's
+<a href="../options/providers.services.html#providers.services.users._name_.log.command"><code class="role-option">providers.services.users.&lt;name&gt;.log.command</code></a>, with <code>%n</code> set to that name.
+Without one, output is left where it was.</li>
+<li><code>--session-env</code> is a program run with no arguments, e.g.
+<a href="../options/providers.services.user.html#providers.services.user.waylandSessionEnv"><code class="role-option">providers.services.user.waylandSessionEnv</code></a>.</li>
+</ul>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><p>a generated binary</p>
+</dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/providers/services/users.nix#L257">&lt;harmonix/modules/providers/services/users.nix&gt;:257</a></dd></dl></section><section class="option depth-0" id="providers.services.user.waylandSessionEnv"><div class="option-head"><a class="option-name" href="#providers.services.user.waylandSessionEnv"><code><span class="path-head">providers.services.user.</span><span class="path-tail">waylandSessionEnv</span></code></a><span class="badge">read-only</span></div><div class="option-desc"><p>A <code>--session-env</code> for Wayland compositors. It succeeds once a <code>wayland-N</code> socket exists
+in <code>$XDG_RUNTIME_DIR</code>, and prints <code>WAYLAND_DISPLAY</code>.</p>
+<p>It takes the lowest-numbered socket, so it is only correct while the user has one
+graphical session.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><p>a generated script</p>
+</dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/providers/services/users.nix#L316">&lt;harmonix/modules/providers/services/users.nix&gt;:316</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#providers.services.user.backend">backend</a></li><li><a href="#providers.services.user.sessionCommand">sessionCommand</a></li><li><a href="#providers.services.user.sessionLauncher">sessionLauncher</a></li><li><a href="#providers.services.user.waylandSessionEnv">waylandSessionEnv</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

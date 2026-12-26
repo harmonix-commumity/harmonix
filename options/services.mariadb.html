@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.mariadb · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.mariadb</span></nav><h1><code>services.mariadb</code></h1><p class="lede">6 options.</p><section class="option depth-0" id="services.mariadb.dataDir"><div class="option-head"><a class="option-name" href="#services.mariadb.dataDir"><code><span class="path-head">services.mariadb.</span><span class="path-tail">dataDir</span></code></a></div><div class="option-desc"></div><dl class="option-meta"><dt>Type</dt><dd><code class="type">absolute path</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"/var/lib/mariadb"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L63">&lt;harmonix/modules/services/mariadb/default.nix&gt;:63</a></dd></dl></section><section class="option depth-0" id="services.mariadb.enable"><div class="option-head"><a class="option-name" href="#services.mariadb.enable"><code><span class="path-head">services.mariadb.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://mariadb.org/">mariadb</a> as a system service.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L19">&lt;harmonix/modules/services/mariadb/default.nix&gt;:19</a></dd></dl></section><section class="option depth-0" id="services.mariadb.group"><div class="option-head"><a class="option-name" href="#services.mariadb.group"><code><span class="path-head">services.mariadb.</span><span class="path-tail">group</span></code></a></div><div class="option-desc"><p>Group account under which <code>mariadb</code> runs.</p>
+<p>::: {.note}
+If left as the default value this group will automatically be created
+on system activation, otherwise you are responsible for
+ensuring the group exists before the <code>mariadb</code> service starts.
+:::</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"mariadb"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L49">&lt;harmonix/modules/services/mariadb/default.nix&gt;:49</a></dd></dl></section><section class="option depth-0" id="services.mariadb.package"><div class="option-head"><a class="option-name" href="#services.mariadb.package"><code><span class="path-head">services.mariadb.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>mariadb</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="o">&lt;</span><span class="nb">derivation</span> mariadb-server-11<span class="mf">.4.13</span><span class="o">&gt;</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L27">&lt;harmonix/modules/services/mariadb/default.nix&gt;:27</a></dd></dl></section><section class="option depth-0" id="services.mariadb.settings"><div class="option-head"><a class="option-name" href="#services.mariadb.settings"><code><span class="path-head">services.mariadb.</span><span class="path-tail">settings</span></code></a></div><div class="option-desc"><p>MySQL configuration. Refer to
+<a href="https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html">https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html</a>,
+<a href="https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html">https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html</a>,
+and <a href="https://mariadb.com/kb/en/server-system-variables/">https://mariadb.com/kb/en/server-system-variables/</a>
+for details on supported values.</p>
+<p>::: {.note}
+MySQL configuration options such as <code>--quick</code> should be treated as
+boolean options and provided values such as <code>true</code>, <code>false</code>,
+<code>1</code>, or <code>0</code>. See the provided example below.
+:::</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">attribute set of section of an INI file (attrs of INI atom (null, bool, int, float or string) or a list of them for duplicate keys)</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">{</span>
+  <span class="ss">mysqld</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">key_buffer_size</span> <span class="o">=</span> <span class="s2">"6G"</span><span class="p">;</span>
+    <span class="ss">table_cache</span> <span class="o">=</span> <span class="mi">1600</span><span class="p">;</span>
+    <span class="ss">log-error</span> <span class="o">=</span> <span class="s2">"/var/log/mysql_err.log"</span><span class="p">;</span>
+    <span class="ss">plugin-load-add</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"server_audit"</span> <span class="s2">"ed25519=auth_ed25519"</span> <span class="p">];</span>
+  <span class="p">};</span>
+  <span class="ss">mysqldump</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">quick</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+    <span class="ss">max_allowed_packet</span> <span class="o">=</span> <span class="s2">"16M"</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L68">&lt;harmonix/modules/services/mariadb/default.nix&gt;:68</a></dd></dl></section><section class="option depth-0" id="services.mariadb.user"><div class="option-head"><a class="option-name" href="#services.mariadb.user"><code><span class="path-head">services.mariadb.</span><span class="path-tail">user</span></code></a></div><div class="option-desc"><p>User account under which <code>mariadb</code> runs.</p>
+<p>::: {.note}
+If left as the default value this user will automatically be created
+on system activation, otherwise you are responsible for
+ensuring the user exists before the <code>mariadb</code> service starts.
+:::</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"mariadb"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/mariadb/default.nix#L35">&lt;harmonix/modules/services/mariadb/default.nix&gt;:35</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.mariadb.dataDir">dataDir</a></li><li><a href="#services.mariadb.enable">enable</a></li><li><a href="#services.mariadb.group">group</a></li><li><a href="#services.mariadb.package">package</a></li><li><a href="#services.mariadb.settings">settings</a></li><li><a href="#services.mariadb.user">user</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

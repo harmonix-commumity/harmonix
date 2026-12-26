@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>services.sessiond-hooks · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html" aria-current=page><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/services.html">services</a> / <span>services.sessiond-hooks</span></nav><h1><code>services.sessiond-hooks</code></h1><p class="lede">6 options. <button class="toggle-all" type="button">Expand all</button></p><section class="option depth-0" id="services.sessiond-hooks.debug"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.debug"><code><span class="path-head">services.sessiond-hooks.</span><span class="path-tail">debug</span></code></a></div><div class="option-desc"><p>Whether to enable debug logging.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L32">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:32</a></dd></dl></section><section class="option depth-0" id="services.sessiond-hooks.enable"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.enable"><code><span class="path-head">services.sessiond-hooks.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://tangled.org/r0chd.pl/sessiond">sessiond-hooks</a> as a system service.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L15">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:15</a></dd></dl></section><section class="option depth-0" id="services.sessiond-hooks.hooks"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.hooks"><code><span class="path-head">services.sessiond-hooks.</span><span class="path-tail">hooks</span></code></a><span class="badge sub">2 sub-options</span></div><div class="option-desc"><p>Per-user session hooks launched. Each named entry spawns an
+independent <code>sessiond-hooks</code> process.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">attribute set of (submodule)</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">{</span>
+  <span class="ss">dinit</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="ss">on_start</span> <span class="o">=</span> <span class="s2">"/nix/store/gy2771gy4dhsn5vx1n9cwc7d3rs7h227-dinit-0.23.0/bin/dinit --user --services-dir /etc/dinit.d/user"</span><span class="p">;</span>
+      <span class="ss">restart</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="ss">delay</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+        <span class="ss">on</span> <span class="o">=</span> <span class="s2">"Failure"</span><span class="p">;</span>
+      <span class="p">};</span>
+    <span class="p">};</span>
+  <span class="p">};</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L40">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:40</a></dd></dl><details class="variant" open><summary>Options of <code>services.sessiond-hooks.hooks.&lt;name&gt;</code> <span class="count">2</span></summary><div class="children"><section class="option depth-1" id="services.sessiond-hooks.hooks._name_.enable"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.hooks._name_.enable"><code><span class="path-head">services.sessiond-hooks.hooks.&lt;name&gt;.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"></div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">true</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L44">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:44</a></dd></dl></section><section class="option depth-1" id="services.sessiond-hooks.hooks._name_.settings"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.hooks._name_.settings"><code><span class="path-head">services.sessiond-hooks.hooks.&lt;name&gt;.</span><span class="path-tail">settings</span></code></a></div><div class="option-desc"><p><code>sessiond-hooks</code> configuration. See <a href="https://r0chd.tngl.io/sessiond/clients/client-hooks.html">upstream documentation</a>
+for additional details.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">TOML value</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">{</span> <span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L48">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:48</a></dd></dl></section></div></details></section><section class="option depth-0" id="services.sessiond-hooks.package"><div class="option-head"><a class="option-name" href="#services.sessiond-hooks.package"><code><span class="path-head">services.sessiond-hooks.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>sessiond-hooks</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>sessiond-hooks</code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/services/sessiond-hooks/default.nix#L23">&lt;harmonix/modules/services/sessiond-hooks/default.nix&gt;:23</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#services.sessiond-hooks.debug">debug</a></li><li><a href="#services.sessiond-hooks.enable">enable</a></li><li><details open><summary><a href="#services.sessiond-hooks.hooks">hooks</a></summary><ul><li><a href="#services.sessiond-hooks.hooks._name_.enable">enable</a></li><li><a href="#services.sessiond-hooks.hooks._name_.settings">settings</a></li></ul></details></li><li><a href="#services.sessiond-hooks.package">package</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

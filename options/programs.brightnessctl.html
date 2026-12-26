@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>programs.brightnessctl · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html" aria-current=page><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/programs.html">programs</a> / <span>programs.brightnessctl</span></nav><h1><code>programs.brightnessctl</code></h1><p class="lede">3 options.</p><section class="option depth-0" id="programs.brightnessctl.enable"><div class="option-head"><a class="option-name" href="#programs.brightnessctl.enable"><code><span class="path-head">programs.brightnessctl.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to enable <a href="https://github.com/Hummer12007/brightnessctl">brightnessctl</a>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/programs/brightnessctl/default.nix#L14">&lt;harmonix/modules/programs/brightnessctl/default.nix&gt;:14</a></dd></dl></section><section class="option depth-0" id="programs.brightnessctl.ledGroup"><div class="option-head"><a class="option-name" href="#programs.brightnessctl.ledGroup"><code><span class="path-head">programs.brightnessctl.</span><span class="path-tail">ledGroup</span></code></a></div><div class="option-desc"><p>The group given write access to LED brightness (keyboard backlights, among others).
+Backlights always go to <code>video</code>.</p>
+<p>The default is upstream's, but <code>input</code> can also read every keyboard and mouse, so a user
+added to it for brightness can be keylogged by their own programs. <code>video</code> avoids that.
+Applied by the default <a href="../options/programs.brightnessctl.html#programs.brightnessctl.package"><code class="role-option">programs.brightnessctl.package</code></a>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"input"</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"video"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/programs/brightnessctl/default.nix#L22">&lt;harmonix/modules/programs/brightnessctl/default.nix&gt;:22</a></dd></dl></section><section class="option depth-0" id="programs.brightnessctl.package"><div class="option-head"><a class="option-name" href="#programs.brightnessctl.package"><code><span class="path-head">programs.brightnessctl.</span><span class="path-tail">package</span></code></a></div><div class="option-desc"><p>The package to use for <code>brightnessctl</code>.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">package</code></dd><dt>Default</dt><dd><pre class="value"><code>pkgs<span class="o">.</span>brightnessctl<span class="o">.</span>override <span class="p">{</span>
+  <span class="ss">logindSupport</span> <span class="o">=</span> config<span class="o">.</span>services<span class="o">.</span>elogind<span class="o">.</span>enable<span class="p">;</span>
+  <span class="ss">udevSupport</span> <span class="o">=</span> config<span class="o">.</span>providers<span class="o">.</span>devices<span class="o">.</span>readsUdevRules<span class="p">;</span>
+  <span class="k">inherit</span> <span class="p">(</span>config<span class="o">.</span>programs<span class="o">.</span>brightnessctl<span class="p">)</span> ledGroup<span class="p">;</span>
+
+  <span class="ss">systemdLibs</span> <span class="o">=</span> config<span class="o">.</span>services<span class="o">.</span>elogind<span class="o">.</span>package<span class="p">;</span>
+<span class="p">}</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/programs/brightnessctl/default.nix#L36">&lt;harmonix/modules/programs/brightnessctl/default.nix&gt;:36</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#programs.brightnessctl.enable">enable</a></li><li><a href="#programs.brightnessctl.ledGroup">ledGroup</a></li><li><a href="#programs.brightnessctl.package">package</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

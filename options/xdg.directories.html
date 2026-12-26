@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xdg.directories · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html"><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html" aria-current=page><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/xdg.html">xdg</a> / <span>xdg.directories</span></nav><h1><code>xdg.directories</code></h1><p class="lede">5 options.</p><section class="option depth-0" id="xdg.directories.cache-home"><div class="option-head"><a class="option-name" href="#xdg.directories.cache-home"><code><span class="path-head">xdg.directories.</span><span class="path-tail">cache-home</span></code></a></div><div class="option-desc"><p>Value of <code>$XDG_CACHE_HOME</code> environment variable</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"@{HOME}/.cache/"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/xdg/directories.nix#L20">&lt;harmonix/modules/xdg/directories.nix&gt;:20</a></dd></dl></section><section class="option depth-0" id="xdg.directories.config-home"><div class="option-head"><a class="option-name" href="#xdg.directories.config-home"><code><span class="path-head">xdg.directories.</span><span class="path-tail">config-home</span></code></a></div><div class="option-desc"><p>Value of <code>$XDG_CONFIG_HOME</code> environment variable</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"@{HOME}/.config/"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/xdg/directories.nix#L26">&lt;harmonix/modules/xdg/directories.nix&gt;:26</a></dd></dl></section><section class="option depth-0" id="xdg.directories.data-home"><div class="option-head"><a class="option-name" href="#xdg.directories.data-home"><code><span class="path-head">xdg.directories.</span><span class="path-tail">data-home</span></code></a></div><div class="option-desc"><p>Value of <code>$XDG_DATA_HOME</code> environment variable</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"@{HOME}/.local/share/"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/xdg/directories.nix#L32">&lt;harmonix/modules/xdg/directories.nix&gt;:32</a></dd></dl></section><section class="option depth-0" id="xdg.directories.enable"><div class="option-head"><a class="option-name" href="#xdg.directories.enable"><code><span class="path-head">xdg.directories.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to define environment variables for some directories from <a href="https://specifications.freedesktop.org/basedir-spec/latest/">XDG Base Directory specification</a>.
+Namely:</p>
+<ul>
+<li><code>$XDG_CACHE_HOME</code></li>
+<li><code>$XDG_CONFIG_HOME</code></li>
+<li><code>$XDG_DATA_HOME</code></li>
+<li><code>$XDG_STATE_HOME</code></li>
+</ul>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/xdg/directories.nix#L7">&lt;harmonix/modules/xdg/directories.nix&gt;:7</a></dd></dl></section><section class="option depth-0" id="xdg.directories.state-home"><div class="option-head"><a class="option-name" href="#xdg.directories.state-home"><code><span class="path-head">xdg.directories.</span><span class="path-tail">state-home</span></code></a></div><div class="option-desc"><p>Value of <code>$XDG_STATE_HOME</code> environment variable</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"@{HOME}/.local/state/"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/xdg/directories.nix#L38">&lt;harmonix/modules/xdg/directories.nix&gt;:38</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#xdg.directories.cache-home">cache-home</a></li><li><a href="#xdg.directories.config-home">config-home</a></li><li><a href="#xdg.directories.data-home">data-home</a></li><li><a href="#xdg.directories.enable">enable</a></li><li><a href="#xdg.directories.state-home">state-home</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

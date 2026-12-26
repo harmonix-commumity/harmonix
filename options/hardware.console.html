@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hardware.console · harmonix</title>
+<meta name="claude:search" content="Documentation for harmonix, a Nix-based Linux distribution using finit as init. A manual plus a searchable reference of every module option, with sub-options shown nested under the option that holds them. Like the NixOS options search and manual.">
+<link rel="icon" href="../harmonix-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
+<link rel="stylesheet" href="../static/pygments.css">
+<script>document.documentElement.dataset.root = "../";</script>
+<script defer src="../static/search-index.js"></script>
+<script defer src="../static/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../harmonix-logo.svg" alt="" width="24" height="24">harmonix</a>
+  <nav class="topnav">
+    <a href="../index.html">Manual</a>
+    <a href="../options/index.html" class="active">Options</a>
+  </nav>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search options  ( / )" autocomplete="off" aria-label="Search options">
+    <ol id="search-results" hidden></ol>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Site">
+    <details open><summary>Manual</summary><ul><li><a href="../index.html">Introduction</a></li><li><a href="../harmonix-vs-nixos.html">Comparing harmonix and NixOS</a></li><li><a href="../FAQ.html">Frequently Asked Questions</a></li><li><a href="../installation.html">Installation</a></li><li><a href="../configuring.html">Configuration</a></li><li><a href="../how-tos.html">How do I ...?</a></li><li><a href="../writing-harmonix-modules.html">Writing modules for `harmonix`</a></li></ul></details>
+    <details open><summary>Options</summary><ul class="namespaces"><li><a href="../options/boot.html"><code>boot</code></a></li><li><a href="../options/environment.html"><code>environment</code></a></li><li><a href="../options/fonts.html"><code>fonts</code></a></li><li><a href="../options/hardware.html" aria-current=page><code>hardware</code></a></li><li><a href="../options/i18n.html"><code>i18n</code></a></li><li><a href="../options/image.html"><code>image</code></a></li><li><a href="../options/init.html"><code>init</code></a></li><li><a href="../options/meta.html"><code>meta</code></a></li><li><a href="../options/networking.html"><code>networking</code></a></li><li><a href="../options/nixpkgs.html"><code>nixpkgs</code></a></li><li><a href="../options/powerManagement.html"><code>powerManagement</code></a></li><li><a href="../options/programs.html"><code>programs</code></a></li><li><a href="../options/providers.html"><code>providers</code></a></li><li><a href="../options/security.html"><code>security</code></a></li><li><a href="../options/services.html"><code>services</code></a></li><li><a href="../options/system.html"><code>system</code></a></li><li><a href="../options/time.html"><code>time</code></a></li><li><a href="../options/users.html"><code>users</code></a></li><li><a href="../options/virtualisation.html"><code>virtualisation</code></a></li><li><a href="../options/xdg.html"><code>xdg</code></a></li></ul></details>
+  </nav>
+  <main><nav class="breadcrumbs"><a href="../options/index.html">Options</a> / <a href="../options/hardware.html">hardware</a> / <span>hardware.console</span></nav><h1><code>hardware.console</code></h1><p class="lede">8 options.</p><section class="option depth-0" id="hardware.console.binaryKeyMap"><div class="option-head"><a class="option-name" href="#hardware.console.binaryKeyMap"><code><span class="path-head">hardware.console.</span><span class="path-tail">binaryKeyMap</span></code></a></div><div class="option-desc"><p>Binary keymap file.
+If unset then this is generated from the hardware.console.keyMap option.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">absolute path</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"Binary form of hardware.console.keyMap."</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L77">&lt;harmonix/modules/hardware/console.nix&gt;:77</a></dd></dl></section><section class="option depth-0" id="hardware.console.colors"><div class="option-head"><a class="option-name" href="#hardware.console.colors"><code><span class="path-head">hardware.console.</span><span class="path-tail">colors</span></code></a></div><div class="option-desc"><p>A list of 16 terminal color codes, in the format RRGGBB,
+to override the default terminal colors. For example,
+a Nord-like palette. Leave empty to use defaults.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span> <span class="p">]</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="p">[</span>
+  <span class="s2">"2E3440"</span>
+  <span class="s2">"BF616A"</span>
+  <span class="s2">"A3BE8C"</span>
+  <span class="s2">"EBCB8B"</span>
+  <span class="s2">"81A1C1"</span>
+  <span class="s2">"B48EAD"</span>
+  <span class="s2">"88C0D0"</span>
+  <span class="s2">"E5E9F0"</span>
+  <span class="s2">"4C566A"</span>
+  <span class="s2">"BF616A"</span>
+  <span class="s2">"A3BE8C"</span>
+  <span class="s2">"EBCB8B"</span>
+  <span class="s2">"81A1C1"</span>
+  <span class="s2">"B48EAD"</span>
+  <span class="s2">"8FBCBB"</span>
+  <span class="s2">"ECEFF4"</span>
+<span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L117">&lt;harmonix/modules/hardware/console.nix&gt;:117</a></dd></dl></section><section class="option depth-0" id="hardware.console.earlySetup"><div class="option-head"><a class="option-name" href="#hardware.console.earlySetup"><code><span class="path-head">hardware.console.</span><span class="path-tail">earlySetup</span></code></a></div><div class="option-desc"><p>Whether to set the font in the initrd. Useful if you want the
+right font before the system fully boots.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">false</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L108">&lt;harmonix/modules/hardware/console.nix&gt;:108</a></dd></dl></section><section class="option depth-0" id="hardware.console.enable"><div class="option-head"><a class="option-name" href="#hardware.console.enable"><code><span class="path-head">hardware.console.</span><span class="path-tail">enable</span></code></a></div><div class="option-desc"><p>Whether to configure the console at boot.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">true</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L56">&lt;harmonix/modules/hardware/console.nix&gt;:56</a></dd></dl></section><section class="option depth-0" id="hardware.console.font"><div class="option-head"><a class="option-name" href="#hardware.console.font"><code><span class="path-head">hardware.console.</span><span class="path-tail">font</span></code></a></div><div class="option-desc"><p>The font to use for the virtual consoles.
+Set to null to use the kernel default.
+Must be available in kbd or one of the packages in
+hardware.console.packages.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">null or string</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">null</span></code></pre></dd><dt>Example</dt><dd><pre class="value"><code><span class="s2">"Lat2-Terminus16"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L87">&lt;harmonix/modules/hardware/console.nix&gt;:87</a></dd></dl></section><section class="option depth-0" id="hardware.console.keyMap"><div class="option-head"><a class="option-name" href="#hardware.console.keyMap"><code><span class="path-head">hardware.console.</span><span class="path-tail">keyMap</span></code></a></div><div class="option-desc"><p>The keyboard mapping table for the virtual consoles.
+This option may have no effect if hardware.console.binaryKeyMap is set.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">string or absolute path</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="s2">"us"</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L68">&lt;harmonix/modules/hardware/console.nix&gt;:68</a></dd></dl></section><section class="option depth-0" id="hardware.console.packages"><div class="option-head"><a class="option-name" href="#hardware.console.packages"><code><span class="path-head">hardware.console.</span><span class="path-tail">packages</span></code></a></div><div class="option-desc"><p>Extra packages providing console fonts and keymaps
+(beyond the default kbd package).</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">list of package</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="p">[</span> <span class="p">]</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L99">&lt;harmonix/modules/hardware/console.nix&gt;:99</a></dd></dl></section><section class="option depth-0" id="hardware.console.setvesablank"><div class="option-head"><a class="option-name" href="#hardware.console.setvesablank"><code><span class="path-head">hardware.console.</span><span class="path-tail">setvesablank</span></code></a></div><div class="option-desc"><p>Turn VESA screen blanking on or off.</p>
+</div><dl class="option-meta"><dt>Type</dt><dd><code class="type">boolean</code></dd><dt>Default</dt><dd><pre class="value"><code><span class="no">true</span></code></pre></dd><dt>Declared in</dt><dd><a href="https://github.com/harmonix-community/harmonix/blob/main/modules/hardware/console.nix#L62">&lt;harmonix/modules/hardware/console.nix&gt;:62</a></dd></dl></section></main>
+  <aside class="outline" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#hardware.console.binaryKeyMap">binaryKeyMap</a></li><li><a href="#hardware.console.colors">colors</a></li><li><a href="#hardware.console.earlySetup">earlySetup</a></li><li><a href="#hardware.console.enable">enable</a></li><li><a href="#hardware.console.font">font</a></li><li><a href="#hardware.console.keyMap">keyMap</a></li><li><a href="#hardware.console.packages">packages</a></li><li><a href="#hardware.console.setvesablank">setvesablank</a></li></ul></aside>
+</div>
+<footer>Generated from the harmonix module tree &middot; <a href="https://github.com/harmonix-community/harmonix">harmonix repository</a></footer>
+</body>
+</html>

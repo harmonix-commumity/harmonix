@@ -21,7 +21,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.power-profiles-daemon;
+      default = config.providers.devices.lib.withLibudev pkgs.power-profiles-daemon;
       defaultText = lib.literalExpression "pkgs.power-profiles-daemon";
       description = ''
         The package to use for `power-profiles-daemon`.

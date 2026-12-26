@@ -22,9 +22,9 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.gvfs.override {
-        udevSupport = config.providers.devices.readsUdevRules;
-      };
+      default = config.providers.devices.lib.withLibudev (
+        pkgs.gvfs.override { udevSupport = config.providers.devices.readsUdevRules; }
+      );
       defaultText = lib.literalExpression "pkgs.gvfs";
       description = ''
         The package to use for `gvfs`.

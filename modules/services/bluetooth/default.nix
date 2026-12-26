@@ -23,7 +23,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.bluez;
+      default = config.providers.devices.lib.withLibudev pkgs.bluez;
       defaultText = lib.literalExpression "pkgs.bluez";
       description = ''
         The package to use for `bluez`.

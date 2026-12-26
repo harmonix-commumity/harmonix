@@ -19,7 +19,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.xdg-desktop-portal;
+      default = config.providers.devices.lib.withLibudev pkgs.xdg-desktop-portal;
       defaultText = lib.literalExpression "pkgs.xdg-desktop-portal";
       description = ''
         The package to use for `xdg-desktop-portal`.

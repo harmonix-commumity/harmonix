@@ -61,12 +61,10 @@ let
   enable32BitAlsaPlugins =
     cfg.alsa.support32Bit && pkgs.stdenv.hostPlatform.isx86_64 && pkgs.pkgsi686Linux.pipewire != null;
 
+  # libusb1 and libcamera too, or USB devices and cameras plugged in later go unseen
   pipewire' =
-    (pkgs.pipewire.override (
-      lib.optionalAttrs (udevApi != null) {
-        enableSystemd = false;
-        udev = udevApi;
-      }
+    (config.providers.devices.lib.withLibudev (
+      pkgs.pipewire.override (lib.optionalAttrs (udevApi != null) { enableSystemd = false; })
     )).overrideAttrs
       (o: {
         # https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/2398#note_2967898

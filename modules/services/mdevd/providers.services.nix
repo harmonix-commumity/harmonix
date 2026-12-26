@@ -13,7 +13,7 @@ in
     providers.services.units.mdevd = {
       description = "device event daemon (mdevd)";
 
-      type.service = import ./readiness.nix { inherit pkgs lib; } {
+      type.service = import ../../providers/services/s6-emulation.nix { inherit pkgs lib; } {
         supported = config.providers.services.supportedFeatures.readiness;
         file = "/run/mdevd.ready";
         bin = "${pkgs.coreutils}/bin/";

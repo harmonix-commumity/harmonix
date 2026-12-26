@@ -1,5 +1,5 @@
-# mdevd's only readiness signal is s6's: a newline on the `-D` descriptor once it listens on
-# the netlink. A backend without s6 readiness gets the newline caught in a file and a check that
+# s6 readiness for a daemon whose only signal is s6's: a newline on the `-D` descriptor (mdevd,
+# gardendevd). A backend without s6 readiness gets the newline caught in a file and a check that
 # waits for it, then removes it so a restart cannot pass on an old one.
 { pkgs, lib }:
 {

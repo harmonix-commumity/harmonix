@@ -31,7 +31,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.elogind;
+      default = config.providers.devices.lib.withLibudev pkgs.elogind;
       defaultText = lib.literalExpression "pkgs.elogind";
       description = ''
         The package to use for `elogind`.

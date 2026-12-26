@@ -42,6 +42,33 @@ let
     in
     map (s: s.unit) (lib.take 1 (lib.reverseList had));
 
+  # libraries that link a libudev, rebuilt against cfg.libudev wherever a package takes one
+  libudevUsers = [
+    "libgudev"
+    "libusb1"
+    "libcamera"
+    "libinput"
+    "libwacom"
+    "libmtp"
+  ];
+
+  # Tests are skipped: they run under umockdev, which mocks systemd's libudev.
+  withLibudev =
+    pkg:
+    if cfg.libudev == null || !(pkg ? override) then
+      pkg
+    else
+      (pkg.override (
+        lib.intersectAttrs (lib.functionArgs pkg.override) (
+          {
+            udev = cfg.libudev;
+            eudev = cfg.libudev;
+          }
+          // lib.genAttrs libudevUsers (name: withLibudev pkgs.${name})
+        )
+      )).overrideAttrs
+        { doCheck = false; };
+
   match = {
     subsystem = lib.mkOption {
       type = with lib.types; nullOr str;
@@ -246,7 +273,7 @@ in
     lib = lib.mkOption {
       readOnly = true;
       type = lib.types.raw;
-      default = { inherit upTo; };
+      default = { inherit upTo withLibudev; };
       description = ''
         `upTo stage`: the unit for the latest stage present, up to `stage` (`"daemon"`,
         `"coldplugged"` or `"settled"`), as a list for `requires`. Empty when there is no device
@@ -257,6 +284,15 @@ in
 
         ```nix
         providers.services.units.foo.requires = config.providers.devices.lib.upTo "settled";
+        ```
+
+        `withLibudev pkg`: `pkg` built against {option}`providers.devices.libudev`. Its `udev`
+        and `eudev` arguments become that libudev, and any of libgudev, libusb1, libcamera,
+        libinput, libwacom and libmtp it takes are rebuilt the same way. `pkg` itself when
+        `libudev` is `null`.
+
+        ```nix
+        default = config.providers.devices.lib.withLibudev pkgs.upower;
         ```
       '';
     };

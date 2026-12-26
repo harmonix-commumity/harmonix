@@ -334,7 +334,7 @@ in
         description = "device event daemon (mdevd)";
         requires = [ "kernel-modules" ];
         # the initramfs has mdevd, rm and sleep on its PATH
-        type.service = import ./readiness.nix { inherit pkgs lib; } {
+        type.service = import ../../providers/services/s6-emulation.nix { inherit pkgs lib; } {
           supported = config.providers.services.initrd.supportedFeatures.readiness;
           file = "/run/initrd-mdevd.ready";
           bin = "";

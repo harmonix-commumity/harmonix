@@ -25,7 +25,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.udisks2;
+      default = config.providers.devices.lib.withLibudev pkgs.udisks2;
       defaultText = lib.literalExpression "pkgs.udisks2";
       description = ''
         The package to use for `udisks2`.

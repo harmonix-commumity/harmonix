@@ -23,7 +23,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = pkgs.upower;
+      default = config.providers.devices.lib.withLibudev pkgs.upower;
       defaultText = lib.literalExpression "pkgs.upower";
       description = ''
         The package to use for `upower`.

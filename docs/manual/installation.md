@@ -14,7 +14,7 @@ Credits to [@vladbiber](https://github.com/vladbiber) for putting together the f
 
 - While this guide should be generally applicable to most systems, it is recommended to review the hardware in your system to make sure you install all needed drivers for networking or audio so you do not need to reboot into the NixOS live environment.
 - Some users have reported errors from `efibootmgr` after running the `nixos-install` command. If the returned error code is 8, this can be ignored. It's caused by `efibootmgr` attempting to add non-existent boot entries to `limine`, which fails with return code 8. Existing boot entries are added without issue.
-- If you run into any issues while following these instructions, feel free to open an issue on GitHub or join our [Discord](https://discord.gg/nVe5Zkaypg) server to ask for help.
+- If you run into any issues while following these instructions, feel free to open an issue on GitHub or join our [Discord](https://discord.gg/8bGhgD8MtB) server to ask for help.
 
 ## Prerequisites
 

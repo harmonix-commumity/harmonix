@@ -259,15 +259,6 @@ in
     user.backend = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [ "s6-rc" ]);
     };
-
-    s6-rc.database = lib.mkOption {
-      type = lib.types.path;
-      readOnly = true;
-      description = ''
-        The compiled service database. Use with `s6-rc-init -c <this>/db -l ${live}` under a
-        running `s6-svscan`; see `tests/providers/services-s6rc.nix`.
-      '';
-    };
   };
 
   config = lib.mkMerge [
@@ -307,8 +298,6 @@ in
     }
 
     (lib.mkIf (cfg.backend == "s6-rc") {
-      providers.services.s6-rc.database = database;
-
       providers.services.supportedFeatures = {
         # `timeout-up` and `timeout-down`, per unit
         startTimeout = true;

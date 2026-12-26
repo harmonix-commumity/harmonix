@@ -183,18 +183,6 @@ in
     user.backend = lib.mkOption {
       type = lib.types.nullOr (lib.types.enum [ "runit" ]);
     };
-
-    runit.serviceDir = lib.mkOption {
-      type = lib.types.path;
-      readOnly = true;
-      description = ''
-        The generated runit service directories.
-
-        To run them under another init, copy this somewhere writable once (`runsv` writes into
-        it), then run `runsvdir` over the copy with `runit` on its `PATH`. See
-        `tests/providers/services-runit.nix`.
-      '';
-    };
   };
 
   config = lib.mkMerge [
@@ -234,8 +222,6 @@ in
     }
 
     (lib.mkIf (cfg.backend == "runit") {
-      providers.services.runit.serviceDir = serviceDir;
-
       providers.services.supportedFeatures = {
         # stopping is TERM then KILL on a fixed schedule
         startTimeout = false;

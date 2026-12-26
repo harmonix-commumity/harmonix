@@ -39,8 +39,11 @@ let
   database = databaseFor "system" bootSide cfg.log.commands;
 
   live = "/run/s6-rc";
-  # not /run/service, which s6-linux-init's s6-svscan scans
-  scanDir = "/run/s6-rc-service";
+
+  # Under s6-linux-init, s6-rc joins PID 1's supervision tree as on any s6 system. Under another
+  # init it runs its own s6-svscan.
+  attached = config.providers.init.backend == "s6-linux-init";
+  scanDir = if attached then "/run/service" else "/run/s6-rc-service";
 
   # ---- the user scope ----
   #
@@ -67,8 +70,8 @@ let
   # The database is copied out of the store first: s6-rc-init writes into the service
   # directories it copies, and as a non-root user it cannot write to read-only ones.
   #
-  # s6-rc-init needs a running s6-svscan, so it runs in the background after the scanner's
-  # control fifo appears.
+  # s6-rc-init needs a running s6-svscan, so it runs in the background until the scanner
+  # reports readiness through a fifo.
   userSupervisor =
     user: u:
     toString (
@@ -99,16 +102,17 @@ let
         mkdir -p ${userScanDir user}/.s6-svscan
         ln -sf ${userSigterm user} ${userScanDir user}/.s6-svscan/SIGTERM
 
+        ready=${userRoot user}/s6-svscan.ready
+        rm -f "$ready"
+        mkfifo "$ready"
         (
-          while [ ! -p ${userScanDir user}/.s6-svscan/control ]; do
-            sleep 0.05
-          done
-
+          read -r _ < "$ready"
+          rm -f "$ready"
           s6-rc-init -c ${userRoot user}/db -l ${userLive user} ${userScanDir user}
           s6-rc -l ${userLive user} -up change everything
         ) &
 
-        exec s6-svscan ${userScanDir user}
+        exec s6-svscan -d 3 ${userScanDir user} 3>"$ready"
       ''
     );
 
@@ -172,42 +176,51 @@ let
   );
 
   # ---- under PID 1 ----
-  #
-  # s6-rc runs its own s6-svscan as PID 1's child, over its own scan directory. Under
-  # s6-linux-init that is a second s6-svscan, beside PID 1's.
 
-  # Start clean: s6-rc-init refuses an existing live directory. It needs a running s6-svscan, so
-  # it runs in the background once the scanner's control fifo appears.
+  path = lib.makeBinPath [
+    pkgs.coreutils
+    s6Pkgs.s6
+    s6rc
+  ];
+
+  # Under another init: s6-rc's own s6-svscan, as PID 1's child. Start clean: s6-rc-init refuses
+  # an existing live directory. It needs a running s6-svscan, so it runs in the background until
+  # the scanner reports readiness through a fifo.
   child = pkgs.writeShellScript "s6-rc-child" ''
     set -e
-    export PATH=${
-      lib.makeBinPath [
-        pkgs.coreutils
-        s6Pkgs.s6
-        s6rc
-      ]
-    }:$PATH
+    export PATH=${path}:$PATH
 
     rm -rf ${live} ${scanDir}
-    mkdir -p ${scanDir}/.s6-svscan
+    mkdir -p ${scanDir}
 
+    ready=/run/s6-rc-svscan.ready
+    rm -f "$ready"
+    mkfifo "$ready"
     (
-      while [ ! -p ${scanDir}/.s6-svscan/control ]; do
-        sleep 0.05
-      done
-
+      read -r _ < "$ready"
+      rm -f "$ready"
       s6-rc-init -c ${database}/db -l ${live} ${scanDir}
       exec s6-rc -l ${live} -v2 -up change everything
     ) &
 
-    exec s6-svscan ${scanDir}
+    exec s6-svscan -d 3 ${scanDir} 3>"$ready"
   '';
 
-  # Every unit down in dependency order, then the shutdown units, then the scanner exits.
+  # Under s6-linux-init: its rc.init, run once PID 1's s6-svscan is up.
+  attach = pkgs.writeShellScript "s6-rc-attach" ''
+    set -e
+    export PATH=${path}:$PATH
+
+    s6-rc-init -c ${database}/db -l ${live} ${scanDir}
+    exec s6-rc -l ${live} -v2 -up change everything
+  '';
+
+  # Every unit down in dependency order, then the shutdown units. Its own s6-svscan then exits;
+  # PID 1's is s6-linux-init's to stop.
   stop = pkgs.writeShellScript "s6-rc-stop" ''
     ${lib.getExe' s6rc "s6-rc"} -l ${live} -v2 -bDa change || :
     ${lib.optionalString (shutdownScript != null) shutdownScript}
-    ${lib.getExe' s6Pkgs.s6 "s6-svscanctl"} -t ${scanDir} || :
+    ${lib.optionalString (!attached) "${lib.getExe' s6Pkgs.s6 "s6-svscanctl"} -t ${scanDir} || :"}
   '';
 in
 {
@@ -406,6 +419,11 @@ in
       providers.services.pid1.hosted = {
         child = toString child;
         stop = toString stop;
+      };
+
+      init.s6-linux-init = lib.mkIf attached {
+        rcInit = toString attach;
+        rcShutdown = toString stop;
       };
 
       # seeded at boot, not in activation, which also runs on switch
